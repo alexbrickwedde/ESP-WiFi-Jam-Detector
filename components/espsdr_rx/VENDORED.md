@@ -21,6 +21,10 @@
 | `upstream/families/c5_c6_c61/receiver.c.orig` | `main/families/c5_c6_c61/receiver.c` | verbatim reference copy, not compiled |
 | `rx_core.c` | `main/families/c5_c6_c61/receiver.c` | **modified**, see header; diff against `receiver.c.orig` |
 
+`rx_capture()` negates raw C5 Q samples so FFT bins increase with on-air
+frequency rather than mirroring each tuned slice. Clipping statistics still
+use the raw samples.
+
 Link options carried over from upstream `main/CMakeLists.txt` and
 `main/common/rx_calibration_link.cmake` (esp32c5): `-T sram_guard.ld`,
 `--wrap=phy_chip_set_chan_ana`, `--wrap=phy_set_rx_gain_cal_dc`.

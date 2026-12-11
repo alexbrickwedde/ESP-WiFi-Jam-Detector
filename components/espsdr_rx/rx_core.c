@@ -13,7 +13,8 @@
  *   rx_init(); the BANDWIDTH command became rx_set_bw(); FREQ became rx_tune();
  *   GAIN MANUAL/HARDWARE became rx_set_gain_manual()/rx_set_gain_auto().
  * - acquire_iq() reports errors as esp_err_t instead of protocol replies, and
- *   rx_capture() unpacks the snapshot out of the capture bank.
+ *   rx_capture() unpacks the snapshot out of the capture bank and conjugates
+ *   the C5 I/Q samples to put positive RF offsets at positive FFT offsets.
  * - Logging stays enabled except for the "phy" tag (upstream silences all
  *   logging). The PHY library logs one line per capture from adctrig(); over
  *   the USB console that cost ~2 ms per snapshot and much of the CPU.
@@ -207,7 +208,8 @@ esp_err_t rx_capture(unsigned n, rx_rate_t rate, int16_t *iq_out, rx_capture_inf
         uint32_t w = IQ_BUFFER[j];
         int32_t i = (int32_t)(w << 22) >> 22, q = (int32_t)(w << 12) >> 22;
         iq_out[2 * j] = (int16_t)i;
-        iq_out[2 * j + 1] = (int16_t)q;
+        /* C5 raw I/Q has inverted RF offsets; conjugate before the FFT. */
+        iq_out[2 * j + 1] = (int16_t)-q;
         clipped += (i >= RX_IQ_FULL_SCALE || i <= -RX_IQ_FULL_SCALE - 1 || q >= RX_IQ_FULL_SCALE ||
                     q <= -RX_IQ_FULL_SCALE - 1);
     }

@@ -53,7 +53,9 @@ unsigned rx_gain_max(void);
 esp_err_t rx_set_bw(unsigned mhz);
 
 /* Take one snapshot of n samples (256..RX_MAX_SAMPLES) and unpack it into
- * iq_out as interleaved int16 I,Q pairs holding the raw 10-bit values. */
+ * iq_out as interleaved int16 I,Q pairs. Q is negated from the raw C5 value
+ * so positive RF offsets give positive FFT offsets (I: -512..511,
+ * Q: -511..512). Clipping is counted on the raw samples. */
 esp_err_t rx_capture(unsigned n, rx_rate_t rate, int16_t *iq_out, rx_capture_info_t *info);
 
 static inline unsigned rx_rate_hz(rx_rate_t rate)

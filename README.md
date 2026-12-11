@@ -229,6 +229,11 @@ Snapshot capture from the C5 Wi-Fi receiver through esp-sdr's debug path:
 up to 16,380 complex 10-bit samples per snapshot, with reception stopped
 between snapshots. Tuning above 3000 MHz selects the 5 GHz RF path.
 
+The raw C5 Q samples are negated before the FFT so each scan slice runs from
+lower to higher on-air frequency. Firmware with this correction automatically
+re-learns baselines saved by older firmware, whose slices were mirrored; keep
+the RF environment normal during the 60 s learning period.
+
 ### Band plan (measured in M3)
 
 Captures run at **80 MS/s with the widest analog filter**, and the central

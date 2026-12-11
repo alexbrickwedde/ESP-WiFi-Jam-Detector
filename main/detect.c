@@ -664,7 +664,7 @@ void detect_get_baseline(const detect_t *d, int16_t *out_cdb)
 }
 
 #define BASELINE_MAGIC   0x4c42444au /* "JDBL" */
-#define BASELINE_VERSION 1u
+#define BASELINE_VERSION 2u /* v1 used mirrored RF offsets within each slice. */
 
 typedef struct {
     uint32_t magic, version;
